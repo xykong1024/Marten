@@ -1,0 +1,27 @@
+# CMake and compiler output
+/build*/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+Testing/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+
+# Benchmark output and local state
+/results/
+/runtime-state/
+/.zkfedb-state/
+*.log
+perf.data*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~

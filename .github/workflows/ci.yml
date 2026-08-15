@@ -1,0 +1,29 @@
+name: build-and-test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake ninja-build \
+            libssl-dev libgtest-dev
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DZKFEDB_BUILD_TESTS=ON \
+            -DZKFEDB_BUILD_APPS=ON \
+            -DZKFEDB_ENABLE_IPO=ON \
+            -DZKFEDB_ENABLE_AVX512_MB=OFF
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
