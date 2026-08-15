@@ -1,4 +1,4 @@
-# ZK-FEDB
+# ZK-FEDB Schemes
 
 This repository contains the implementation for the paper Marten: Simple Zero-Knowledge Functional Elementary Databases.
 
