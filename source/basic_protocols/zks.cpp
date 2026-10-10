@@ -234,12 +234,8 @@ CommitmentResult commit(
         params.order_bound.lshift(
             static_cast<int>(params.security_parameter));
 
-    // Fig. 5 Commit, step 2: sample nonzero r from [2^lambda * B].
-    // Excluding zero avoids the degenerate public commitment C = 1.
-    BigInt randomness;
-    do {
-        randomness = random_bigint_less_than(randomness_bound);
-    } while (randomness.is_zero());
+    // Fig. 5 Commit, step 2: sample  r from [2^lambda * B].
+    BigInt randomness = random_bigint_less_than(randomness_bound);
 
     // Fig. 5 Commit, step 3: every commitment still samples a fresh r and
     // computes a fresh C=(g^P)^r, including on a deterministic encoding hit.
