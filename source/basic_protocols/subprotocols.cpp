@@ -1046,6 +1046,7 @@ bool verify_impl(const PublicParams& params,
         !first.has_same_group(params.generator) ||
         !second.has_same_group(params.generator) ||
         !proof.randomized_gcd.has_same_group(params.generator) ||
+        proof.randomized_gcd.is_identity() ||
         !proof.gcd_bound_proof.commitment.has_same_group(params.generator) ||
         !proof.bezout_relation.commitment.has_same_group(params.generator) ||
         !proof.bezout_relation.first_response_power.has_same_group(
@@ -1488,6 +1489,7 @@ bool verify(const PublicParams& params, const RsaGroupElement& first,
         !proof.first_blinding.has_same_group(params.generator) ||
         !proof.second_blinding.has_same_group(params.generator) ||
         !proof.product_blinding.has_same_group(params.generator) ||
+        proof.product_blinding.is_identity() ||
         !proof.first_randomizer_proof.commitment.has_same_group(
             params.generator) ||
         !proof.first_coefficient_proof.commitment.has_same_group(
@@ -1853,6 +1855,7 @@ bool verify_swi(const PublicParams& params,
         !proof.cross_quotient_power.has_same_group(params.generator) ||
         !proof.second_quotient_power.has_same_group(params.generator) ||
         !proof.product_blinding.has_same_group(params.generator) ||
+        proof.product_blinding.is_identity() ||
         !proof.product_input_proof.commitment.has_same_group(
             params.generator) ||
         !proof.product_base_proof.commitment.has_same_group(
