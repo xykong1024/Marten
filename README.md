@@ -10,6 +10,9 @@ The project includes three implementations:
 [*Zero-Knowledge Functional Elementary Databases*](https://eprint.iacr.org/2023/156).
 The paper does not provide a public implementation.
 
+For the A/B/C comparison in Table 5, see the [ablation experiments](ablation/README.md).
+They use the same input files as Tables 3 and 4 and have a separate build and runner.
+
 ## Repository layout
 
 ```text
@@ -117,7 +120,7 @@ bash scripts/run_all_linux.sh --quick
 # Six 7-bit ZD and Marten-G cases
 bash scripts/run_all_linux.sh --d7
 
-# All experiments reported in the paper
+# All main benchmarks (Tables 3 and 4 and Figure 10)
 REPETITIONS=1 bash scripts/run_all_linux.sh
 ```
 
